@@ -106,6 +106,60 @@
               { "@type": "ListItem", "position": 1, "name": "Vectory", "item": "https://vectory.ahmadz.ai/" },
               { "@type": "ListItem", "position": 2, "name": "Vector config builder", "item": "https://vectory.ahmadz.ai/designer/" }
             ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://vectory.ahmadz.ai/designer/#faqpage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I use an existing Vector configuration?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Import a local YAML, JSON or TOML file, or paste its code. Sources, transforms and sinks appear on the canvas. Unknown settings stay in the configuration, and exporting in the same format without editing preserves original text and comments."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I generate YAML, JSON or TOML for Vector?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Build your configuration visually or edit it in the code view, then choose YAML, JSON or TOML when exporting. You can also import an existing file and export it in another supported format when TOML can represent all values."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the tool send my configuration anywhere?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Parsing and editing happen locally in your browser tab with no upload API or automatic storage. Export your configuration before closing or reloading the page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I run the exported file without Vectory?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The output is a standard Vector configuration. Check the file with your installed Vector binary (vector validate) before running in production."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What formats does a Vector config use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Vector accepts YAML, TOML, and JSON configuration files defining global options, sources, transforms (including VRL remap programs), and sinks. The Vectory config builder supports all three formats for import and export."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I validate a Vector configuration before deploying?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The browser designer runs instant local schema checks against the Vector 0.58 catalog, while full runtime and VRL compilation checks run via your installed Vector binary or a self-hosted Vectory server."
+                }
+              }
+            ]
           }
         ]
       }
@@ -218,6 +272,22 @@
                   <a href="https://vector.dev/docs/reference/configuration/"
                     >Vector configuration reference</a
                   > and the <a href="/help/pipelines/">Vectory pipeline guide</a>.
+                </p>
+              </article>
+              <article>
+                <h3>What formats does a Vector config use?</h3>
+                <p>
+                  Vector reads YAML, TOML, and JSON files containing global settings,
+                  sources, transforms, and sinks. You can author or convert between
+                  all three formats in the canvas and code views here.
+                </p>
+              </article>
+              <article>
+                <h3>How do I validate a Vector configuration before deploying?</h3>
+                <p>
+                  This tool checks fields locally against the bundled Vector 0.58 catalog.
+                  Verify VRL expressions, files, and credentials with your installed Vector
+                  binary or a self-hosted Vectory server before rolling changes out.
                 </p>
               </article>
             </div>

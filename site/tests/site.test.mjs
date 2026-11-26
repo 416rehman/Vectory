@@ -247,7 +247,7 @@ test("sitemap, machine-readable docs and static hosting files ship", async () =>
   // with the public landing page.
   assert.equal((sitemap.match(/<url>/g) || []).length, manifest.pages.length + 1);
   assert.match(sitemap, /https:\/\/vectory\.ahmadz\.ai\/designer\//);
-  for (const name of ["robots.txt", "llms.txt", "_headers", "_redirects", "404.html", "favicon.svg", "favicon.ico", "site.webmanifest", "social-preview.png", "favicons/icon-180.png", "designer/index.html", "site.css", "site.js", "media/flow-art.webp", "fonts/instrument-sans-latin.woff2"]) {
+  for (const name of ["robots.txt", "llms.txt", "llms-full.txt", "_headers", "_redirects", "404.html", "favicon.svg", "favicon.ico", "site.webmanifest", "social-preview.png", "favicons/icon-180.png", "designer/index.html", "site.css", "site.js", "media/flow-art.webp", "fonts/instrument-sans-latin.woff2"]) {
     assert((await fs.stat(path.join(output, name)).catch(() => null))?.isFile(), `${name} missing`);
   }
 });
@@ -294,14 +294,18 @@ test("every sitemap page has one indexable canonical and distinct source-based m
   const robots = await fs.readFile(path.join(output, "robots.txt"), "utf8");
   assert.match(robots, /User-agent: \*\nAllow: \/\n/);
   assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
-  const discovery = await fs.readFile(path.join(output, "llms.txt"), "utf8");
-  assert.match(discovery, /Vector pipeline and fleet manager/);
-  for (const href of markdownReferences(discovery)) {
-    const destination = new URL(href);
-    assert.equal(destination.origin, origin);
-    const file = path.join(output, destination.pathname, destination.pathname.endsWith("/") ? "index.html" : "");
-    assert((await fs.stat(file).catch(() => null))?.isFile(), `Machine-readable index links to missing ${href}`);
+  for (const discoveryName of ["llms.txt", "llms-full.txt"]) {
+    const discovery = await fs.readFile(path.join(output, discoveryName), "utf8");
+    assert(!discovery.includes("\u2014"), `${discoveryName} uses an em dash`);
+    for (const href of markdownReferences(discovery)) {
+      const destination = new URL(href);
+      assert.equal(destination.origin, origin);
+      const file = path.join(output, destination.pathname, destination.pathname.endsWith("/") ? "index.html" : "");
+      assert((await fs.stat(file).catch(() => null))?.isFile(), `${discoveryName} links to missing ${href}`);
+    }
   }
+  const fullDiscovery = await fs.readFile(path.join(output, "llms-full.txt"), "utf8");
+  assert.match(fullDiscovery, /What is Vectory\?/);
 });
 
 test("public guide metadata escapes source text while preserving article content", () => {

@@ -312,6 +312,19 @@ h2, h3, p { overflow-wrap: break-word; }
 .browser-tool-copy p.tool-formats { display: flex; gap: 18px; font-size: 13px; letter-spacing: .06em; font-weight: 650; }
 .tool-formats span { color: var(--blue); }
 .browser-tool-copy small { display: block; margin-top: 20px; max-width: 420px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.faq { padding-block: 105px 120px; background: var(--paper); border-top: 1px solid var(--line); }
+.faq-inner { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 100px); align-items: start; }
+.faq-lead h2 { margin: 17px 0 0; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.03; font-weight: 600; letter-spacing: -.065em; text-wrap: balance; }
+.faq-lead h2 em { color: var(--blue); font-style: normal; }
+.faq-lead > p:last-child { max-width: 440px; margin: 22px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.faq-list { border-top: 1px solid #b8bab7; }
+.faq-item { border-bottom: 1px solid #b8bab7; }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 21px 4px; cursor: pointer; list-style: none; font-size: 18px; font-weight: 600; letter-spacing: -.025em; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; flex: none; color: var(--blue); font-size: 20px; font-weight: 500; }
+.faq-item[open] summary::after { content: "-"; }
+.faq-item p { margin: 0 0 22px; padding-right: 28px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.faq-item a { color: var(--blue); font-weight: 600; text-underline-offset: 4px; }
 .not-found { min-height: 70vh; padding-block: 120px; }
 .not-found h1 { font-size: clamp(48px, 6vw, 84px); letter-spacing: -.06em; line-height: 1.05; }
 .not-found p { max-width: 550px; font-size: 22px; line-height: 1.45; }
@@ -320,6 +333,8 @@ h2, h3, p { overflow-wrap: break-word; }
   .browser-tool { padding-block: 65px; }
   .browser-tool-inner { grid-template-columns: 1fr; gap: 35px; }
   .browser-tool-copy > p { font-size: 19px; }
+  .faq { padding-block: 75px 85px; }
+  .faq-inner { grid-template-columns: 1fr; gap: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-art-light { transition: none; }

@@ -72,5 +72,42 @@ export function publicGuideMetadata(html, { origin, pathname, page }) {
 }
 
 export function publicDiscoveryIndex(origin, version) {
-  return `# Vectory\n\n> Open-source, self-hosted Vector pipeline and fleet manager. Design configurations, deploy immutable versions and monitor the hosts that run them. Vectory ${version} uses signed prebuilt images and downloads.\n\n## Product and free tool\n\n- [Vector pipeline and fleet management](${origin}/)\n- [Vector config builder and visualizer](${origin}/designer/): Free browser tool to build Vector pipelines, visualize existing configs and generate YAML, JSON or TOML. Create a blank configuration or import a local file, connect sources, transforms and sinks, edit code and export without an account, installation or uploads. Local checks do not execute VRL or replace validation with your installed Vector binary.\n\n## Install and operate\n\n- [Quickstart](${origin}/help/_markdown/quickstart.md): Run the prebuilt server, connect a host and deploy a first pipeline.\n- [Install the server](${origin}/help/_markdown/install-server.md): Docker on Windows, macOS or Linux, a native Linux kit, and automatic HTTPS.\n- [Connect Linux, macOS or Windows agents](${origin}/help/_markdown/installation.md): One device or reusable fleet setup with configurable service, permissions and paths.\n- [Build Vector pipelines](${origin}/help/_markdown/pipelines.md)\n- [Deploy and roll back](${origin}/help/_markdown/deployments.md)\n- [Monitor devices](${origin}/help/_markdown/telemetry.md)\n- [Security model](${origin}/help/_markdown/security.md)\n- [Compatibility and known limits](${origin}/help/_markdown/compatibility.md)\n- [All guides](${origin}/help/llms.txt)\n`;
+  return `# Vectory\n\n> Open-source, self-hosted Vector pipeline and fleet manager. Design configurations, deploy immutable versions and monitor the hosts that run them. Vectory ${version} uses signed prebuilt images and downloads.\n\n## Product and free tool\n\n- [Vector pipeline and fleet management](${origin}/)\n- [Vector config builder and visualizer](${origin}/designer/): Free browser tool to build Vector pipelines, visualize existing configs and generate YAML, JSON or TOML. Create a blank configuration or import a local file, connect sources, transforms and sinks, edit code and export without an account, installation or uploads. Local checks do not execute VRL or replace validation with your installed Vector binary.\n\n## Install and operate\n\n- [Quickstart](${origin}/help/_markdown/quickstart.md): Run the prebuilt server, connect a host and deploy a first pipeline.\n- [Install the server](${origin}/help/_markdown/install-server.md): Docker on Windows, macOS or Linux, a native Linux kit, and automatic HTTPS.\n- [Connect Linux, macOS or Windows agents](${origin}/help/_markdown/installation.md): One device or reusable fleet setup with configurable service, permissions and paths.\n- [Build Vector pipelines](${origin}/help/_markdown/pipelines.md)\n- [Deploy and roll back](${origin}/help/_markdown/deployments.md)\n- [Monitor devices](${origin}/help/_markdown/telemetry.md)\n- [Security model](${origin}/help/_markdown/security.md)\n- [Compatibility and known limits](${origin}/help/_markdown/compatibility.md)\n- [All guides](${origin}/help/llms.txt)\n- [Full AI reference](${origin}/llms-full.txt)\n`;
+}
+
+export function publicFullDiscoveryIndex(origin, version, markdownEntries) {
+  const guideLinks = markdownEntries
+    .map((entry) => `- [${entry.title || entry.slug}](${origin}${entry.path.startsWith("/") ? entry.path : "/" + entry.path})${entry.description ? `: ${entry.description}` : ""}`)
+    .join("\n");
+  return `# Vectory: Full Reference
+
+> Vectory ${version} is an open-source, self-hosted control plane for Vector observability pipelines, with visual configuration design, immutable versioned rollouts, and host-level permission boundaries.
+
+## Core Facts
+
+- Website: ${origin}/
+- Free browser tool: ${origin}/designer/
+- Source code: https://github.com/416rehman/Vectory
+- License: Apache-2.0
+- Contact & support: 416rehman@ahmadz.ai and https://github.com/416rehman/Vectory
+- Not affiliated with or endorsed by Datadog, the Vector project, or Vectary.
+
+## Frequently Asked Questions
+
+### What is Vectory?
+Vectory is a self-hosted dashboard and fleet control plane for Vector. Build pipelines visually or in YAML/TOML/JSON, publish immutable versions, run canary or scheduled rollouts to Linux, macOS, and Windows agents, and roll back cleanly.
+
+### What is a Vector config and can I build one visually?
+A Vector configuration declares sources, transforms, and sinks for logs and metrics telemetry. Use ${origin}/designer/ to build a Vector config from scratch or import an existing YAML, TOML, or JSON file in your browser with no account or server uploads.
+
+### Does Vectory proxy or store my observability traffic?
+No. Telemetry events flow directly from each Vector host to your configured destinations. Vectory manages pipeline versions, host enrollment, restricted local allowances, and health status.
+
+### Where do I get Vectory support and documentation?
+Start with the documentation index at ${origin}/help/, review the security and compatibility guides below, open an issue at https://github.com/416rehman/Vectory, or email 416rehman@ahmadz.ai.
+
+## Documentation Pages (Markdown)
+
+${guideLinks}
+`;
 }

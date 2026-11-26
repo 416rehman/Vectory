@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="/site.css" />
     <script src="/site.js" defer></script>
     <title>Vectory | Open-source Vector pipeline and fleet manager</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://vectory.ahmadz.ai/#organization","name":"Vectory","url":"https://vectory.ahmadz.ai/","logo":"https://vectory.ahmadz.ai/favicons/icon-512.png","email":"416rehman@ahmadz.ai","sameAs":["https://github.com/416rehman/Vectory"]},{"@type":"WebSite","@id":"https://vectory.ahmadz.ai/#website","name":"Vectory","url":"https://vectory.ahmadz.ai/","publisher":{"@id":"https://vectory.ahmadz.ai/#organization"}},{"@type":"SoftwareApplication","name":"Vectory","url":"https://vectory.ahmadz.ai/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS and Linux with Docker; Linux x86-64 with systemd","softwareVersion":"0.2.1","license":"https://www.apache.org/licenses/LICENSE-2.0","description":"Open-source, self-hosted control plane for Vector pipelines, with visual editing, immutable versions, device targeting, canaries, and rollback.","downloadUrl":"https://github.com/416rehman/Vectory/releases/tag/v0.2.1"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://vectory.ahmadz.ai/#organization","name":"Vectory","url":"https://vectory.ahmadz.ai/","logo":"https://vectory.ahmadz.ai/favicons/icon-512.png","email":"416rehman@ahmadz.ai","sameAs":["https://github.com/416rehman/Vectory"]},{"@type":"WebSite","@id":"https://vectory.ahmadz.ai/#website","name":"Vectory","url":"https://vectory.ahmadz.ai/","publisher":{"@id":"https://vectory.ahmadz.ai/#organization"}},{"@type":"SoftwareApplication","name":"Vectory","url":"https://vectory.ahmadz.ai/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS and Linux with Docker; Linux x86-64 with systemd","softwareVersion":"0.2.1","license":"https://www.apache.org/licenses/LICENSE-2.0","description":"Open-source, self-hosted control plane for Vector pipelines, with visual editing, immutable versions, device targeting, canaries, and rollback.","downloadUrl":"https://github.com/416rehman/Vectory/releases/tag/v0.2.1"},{"@type":"FAQPage","@id":"https://vectory.ahmadz.ai/#faqpage","mainEntity":[{"@type":"Question","name":"What is Vectory?","acceptedAnswer":{"@type":"Answer","text":"Vectory is an open-source, self-hosted control plane for Vector observability pipelines. You design Vector configs visually or in code, publish immutable pipeline versions, roll them out to Linux, macOS, and Windows hosts, and monitor device status without routing log or metric traffic through Vectory."}},{"@type":"Question","name":"What is a Vector config and can I build one visually?","acceptedAnswer":{"@type":"Answer","text":"A Vector config defines how Vector collects sources, transforms events, and routes data to destinations in YAML, TOML, or JSON. You can use Vectory's free browser Vector config builder at /designer/ to import an existing configuration, connect components visually, and export it locally without an account or server."}},{"@type":"Question","name":"Is Vectory an ERP or SaaS telemetry proxy?","acceptedAnswer":{"@type":"Answer","text":"No. Vectory is an infrastructure observability control plane for Datadog's open-source Vector agent, not an ERP system or hosted telemetry proxy. Telemetry data flows directly from Vector on your hosts to your destinations while Vectory manages configuration versions and rollouts on your own infrastructure."}},{"@type":"Question","name":"Where do I get Vectory support and documentation?","acceptedAnswer":{"@type":"Answer","text":"Browse the documentation at /help/ for installation, pipeline editing, rollouts, and security guides, report bugs or ask questions in GitHub Discussions and Issues at https://github.com/416rehman/Vectory, or email 416rehman@ahmadz.ai."}},{"@type":"Question","name":"How do I install Vectory on Linux, macOS, or Windows?","acceptedAnswer":{"@type":"Answer","text":"Run the Docker installer for Linux, macOS, or Windows with HTTPS setup included, or use the systemd native Linux x86-64 installer without Docker. All installers use signed prebuilt releases with no Rust, Go, or Node toolchain required."}}]}]}</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -141,6 +141,38 @@
           </div>
           <div class="native-install"><div><span class="eyebrow">Without Docker</span><h3>A native Linux server.<br />The same workspace.</h3><p>Download a prebuilt kit on Linux x86-64 with systemd. The installer verifies the release, sets up HTTPS and runs the validator in its own isolated service.</p></div><div><div class="setup-command"><div><span>Linux Terminal · native services</span><button type="button" class="copy-command" data-copy-command="native-start-command" aria-label="Copy native Linux server install command">Copy <span aria-hidden="true">↗</span></button></div><code id="native-start-command" tabindex="0">curl -fsSL --proto '=https' https://vectory.ahmadz.ai/install-native.sh -o vectory-install-native.sh &amp;&amp; sudo bash vectory-install-native.sh</code><span class="copy-feedback" aria-live="polite"></span></div><a class="text-link" href="/help/install-server/#install-without-docker-on-linux">Native installation guide <span aria-hidden="true">↗</span></a></div></div>
           <div class="download-note"><div><strong>Built for your own infrastructure.</strong><p>Keep the exact release you run, choose the right agent for each device, and review the compatibility and security guidance for your environment.</p></div><div class="download-links"><a href="https://github.com/416rehman/Vectory/releases/tag/v0.2.1">Download release <span aria-hidden="true">↗</span></a><a href="/help/compatibility/">Platform coverage <span aria-hidden="true">↗</span></a><a href="/help/whats-new/#known-limits">Known limits <span aria-hidden="true">↗</span></a></div></div>
+        </div>
+      </section>
+
+      <section class="faq" id="faq" aria-labelledby="faq-heading">
+        <div class="wrap faq-inner">
+          <div class="faq-lead">
+            <p class="eyebrow">Common questions</p>
+            <h2 id="faq-heading">Everything about Vectory<br /><em>and Vector configs.</em></h2>
+            <p>Direct answers on self-hosting, the free browser Vector config builder, support channels, and fleet rollouts.</p>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>What is Vectory?</summary>
+              <p>Vectory is an open-source, self-hosted control plane for Vector observability pipelines. You design Vector configs visually or in code, publish immutable pipeline versions, roll them out to Linux, macOS, and Windows hosts, and monitor device status without routing log or metric traffic through Vectory.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is a Vector config and can I build one visually?</summary>
+              <p>A Vector config defines how Vector collects sources, transforms events, and routes data to destinations in YAML, TOML, or JSON. Use the free <a href="/designer/">Vector config builder</a> in your browser to import an existing configuration, wire components visually, and export locally without an account.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Is Vectory an ERP or SaaS telemetry proxy?</summary>
+              <p>No. Vectory is an infrastructure observability control plane for the open-source Vector agent, not ERP software or a hosted telemetry proxy. Your events stay between Vector and your destinations while Vectory manages versions and rollouts on your own servers.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Where do I get Vectory support and documentation?</summary>
+              <p>Read the <a href="/help/">Vectory documentation</a> and <a href="/help/quickstart/">quickstart guide</a>, open an issue on <a href="https://github.com/416rehman/Vectory">GitHub</a>, or email <a href="mailto:416rehman@ahmadz.ai">416rehman@ahmadz.ai</a>. Note that Vectory is an independent open-source project, not Vectary 3D tooling.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do I install Vectory on Linux, macOS, or Windows?</summary>
+              <p>Use the <a href="#start">Docker installer</a> for Linux, macOS, or Windows with automatic HTTPS, or run the <a href="/help/install-server/#install-without-docker-on-linux">native Linux x86-64 systemd installer</a>. Releases are signed and require no Rust, Go, or Node build chain.</p>
+            </details>
+          </div>
         </div>
       </section>
     </main>

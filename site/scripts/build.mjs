@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { buildBrandAssets } from "./brand-assets.mjs";
 import { publicMarkdown } from "./public-docs.mjs";
-import { publicGuideMetadata, publicDiscoveryIndex } from "./seo.mjs";
+import { publicGuideMetadata, publicDiscoveryIndex, publicFullDiscoveryIndex } from "./seo.mjs";
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const repoRoot = path.resolve(siteRoot, "..");
@@ -122,8 +122,29 @@ await fs.writeFile(path.join(output, "help/help-manifest.json"), JSON.stringify(
 const sitemapPaths = ["/", "/designer/", ...publicPaths.sort()];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map((pathname) => `  <url><loc>${origin}${pathname}</loc></url>`).join("\n")}\n</urlset>\n`;
 await fs.writeFile(path.join(output, "sitemap.xml"), sitemap);
-await fs.writeFile(path.join(output, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+await fs.writeFile(path.join(output, "robots.txt"), [
+  "User-agent: *",
+  "Allow: /",
+  "",
+  "User-agent: OAI-SearchBot",
+  "Allow: /",
+  "",
+  "User-agent: GPTBot",
+  "Allow: /",
+  "",
+  "User-agent: ClaudeBot",
+  "Allow: /",
+  "",
+  "User-agent: PerplexityBot",
+  "Allow: /",
+  "",
+  "User-agent: Google-Extended",
+  "Allow: /",
+  "",
+  `Sitemap: ${origin}/sitemap.xml`,
+].join("\n") + "\n");
 await fs.writeFile(path.join(output, "llms.txt"), publicDiscoveryIndex(origin, manifest.version));
+await fs.writeFile(path.join(output, "llms-full.txt"), publicFullDiscoveryIndex(origin, manifest.version, manifest.markdown));
 // Cloudflare JavaScript Detections may rewrite HTML unless the origin sends
 // no-transform. Keep the existing HTML cache policy and target only HTML
 // routes so asset caching and compression retain their current behavior.
